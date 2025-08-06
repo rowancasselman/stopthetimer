@@ -10,7 +10,7 @@ export default function TimerGame() {
   const frameRef = useRef<number>(0);
 
   const startGame = () => {
-    const randomStart = parseFloat((Math.random() * 2 + 3).toFixed(5)); // 3 to 5 seconds
+    const randomStart = parseFloat((Math.random() * 2 + 3).toFixed(4)); // 3 to 5 seconds
     setTimeLeft(randomStart);
     setStartTime(performance.now());
     setIsRunning(true);
@@ -26,7 +26,7 @@ export default function TimerGame() {
         setGameOver(true);
         setScore(null);
     } else {
-        const finalScore = parseFloat(timeLeft.toFixed(5));
+        const finalScore = parseFloat(timeLeft.toFixed(4));
         setScore(finalScore);
         await submitScore(finalScore);
     }
@@ -113,11 +113,11 @@ export default function TimerGame() {
       <div className="text-[8rem] sm:text-[12rem] font-extrabold mb-8 leading-none">
         
         {isRunning
-          ? timeLeft.toFixed(5)
+          ? timeLeft.toFixed(4)
           : gameOver
           ? "FAILED"
           : score !== null
-          ? score.toFixed(5)
+          ? score.toFixed(4)
           : "—"}
       </div>
 
@@ -133,7 +133,7 @@ export default function TimerGame() {
         )}
 
         {!isRunning && score !== null && !gameOver && (
-          <>You stopped at <strong>{score.toFixed(5)}s</strong>. Tap anywhere to <strong>play again</strong>.</>
+          <>You stopped at <strong>{score.toFixed(4)}s</strong>. Tap anywhere to <strong>play again</strong>.</>
         )}
       </div>
     </div>
